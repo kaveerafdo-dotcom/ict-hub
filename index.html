@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT HUB - Ultimate A/L ICT Learning Platform</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #1abc9c;
+            --primary-dark: #16a085;
+            --secondary: #3498db;
+            --accent: #f1c40f;
+            --bg-light: #ecf0f1;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: white; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- STICKY NAVIGATION --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 1rem; }
+        .nav-links a { padding: 0.5rem 1rem; border-radius: 5px; font-weight: 600; cursor: pointer; }
+        .nav-links a:hover { background: var(--bg-light); color: var(--primary); }
+        .nav-links a.active { background: var(--primary); color: white; }
+
+        /* --- HERO SECTION --- */
+        .header {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200') center/cover;
+            color: white;
+            padding: 10rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .header h1 { font-size: 4rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .header p { font-size: 1.5rem; margin-bottom: 2.5rem; max-width: 700px; opacity: 0.9; }
+        
+        .cta-button {
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 20px rgba(241, 196, 15, 0.6); }
+
+        /* --- COMMON SECTION STYLES --- */
+        section { padding: 6rem 2rem; }
+        .section-title { text-align: center; font-size: 3rem; color: var(--primary); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .section-subtitle { text-align: center; font-size: 1.2rem; color: #7f8c8d; margin-bottom: 4rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- RESOURCES SECTION (TABS) --- */
+        .papers { background-color: var(--bg-light); }
+        .tab-container { text-align: center; margin-bottom: 3rem; display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .tab-btn:hover, .tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3); }
+
+        .papers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .paper-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+        .paper-item:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .paper-item h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .paper-item p { color: #7f8c8d; font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+        .download-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        .download-btn:hover { background: #2980b9; transform: scale(1.05); }
+
+        /* --- YOUTUBE LEARNING SECTION --- */
+        .youtube-section { background: white; }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+        .video-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+
+        .thumbnail-container { 
+            position: relative; 
+            width: 100%; 
+            padding-top: 56.25%;
+            overflow: hidden; 
+            background: #000;
+        }
+        .thumbnail-container img { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .video-card:hover .play-icon { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+
+        .video-info { padding: 1.5rem; text-align: center; }
+        .video-info h4 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: 700; }
+        .video-info p { font-size: 0.85rem; color: #7f8c8d; margin-bottom: 0.8rem; }
+        
+        .watch-btn {
+            display: inline-block;
+            color: white;
+            background: #e74c3c;
+            font-weight: 700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .watch-btn:hover { background: #c0392b; transform: scale(1.05); }
+
+        /* --- DAILY QUESTIONS SECTION --- */
+        .daily-questions {
+            background: white;
+            padding: 6rem 2rem;
+        }
+
+        .question-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-item {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .question-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .question-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .question-item p {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .answer-btn {
+            background: #27ae60;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .answer-btn:hover {
+            background: #229954;
+            transform: scale(1.05);
+        }
+
+        .answer {
+            display: none;
+            background: #d5f4e6;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            color: #27ae60;
+            font-weight: 500;
+            animation: slideDown 0.3s ease;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CHATBOX SECTION --- */
+        .chatbox-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2980b9 100%);
+            padding: 6rem 2rem;
+            color: white;
+        }
+
+        .chatbox-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .chat-window {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .chat-header {
+            background: var(--primary);
+            padding: 1.5rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .chat-messages {
+            height: 350px;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 10px;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+        }
+
+        .message.bot .message-bubble {
+            background: #e8f5e9;
+            color: #333;
+        }
+
+        .message.user .message-bubble {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .chat-input-area input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(26, 188, 156, 0.2);
+        }
+
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .chat-input-area button:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* --- SIGN-IN MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 3rem;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: modalSlideDown 0.5s ease;
+        }
+
+        @keyframes modalSlideDown { 
+            from { transform: translateY(-50px); opacity: 0; } 
+            to { transform: translateY(0); opacity: 1; } 
+        }
+
+        .close-modal { 
+            position: absolute; 
+            right: 25px; 
+            top: 15px; 
+            font-size: 30px; 
+            color: #999; 
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .close-modal:hover { color: #333; }
+
+        .modal h2 { color: var(--primary); font-size: 2rem; margin-bottom: 0.5rem; }
+        .modal p { color: #7f8c8d; margin-bottom: 2rem; }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .login-form input:focus { 
+            border-color: var(--secondary); 
+            outline: none; 
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+        }
+
+        .login-form button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .guest-link { 
+            display: block; 
+            margin-top: 1.5rem; 
+            color: #7f8c8d; 
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .guest-link:hover { color: var(--primary); text-decoration: underline; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .footer-links { margin: 2rem 0; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .footer-links a { cursor: pointer; }
+        .footer-links a:hover { color: var(--accent); }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .header p { font-size: 1.2rem; }
+            .section-title { font-size: 2.2rem; }
+            nav { padding: 1rem; flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; font-size: 0.9rem; }
+            .message-bubble { max-width: 85%; }
+            .chat-messages { height: 280px; }
+            .modal-content { margin: 20% auto; padding: 2rem; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLogin()">&times;</span>
+            <h2>Welcome to ICT HUB</h2>
+            <p>Sign in to access past papers and video lessons.</p>
+            <div class="login-form">
+                <input type="text" placeholder="Email or Phone Number" id="userIdentifier">
+                <input type="password" placeholder="Password">
+                <button class="cta-button" onclick="handleLogin()">Login / Sign Up</button>
+            </div>
+            <a class="guest-link" onclick="guestMode()">Continue as Guest (Normal Use)</a>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">🎓 ICT HUB</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#papers">Resources</a></li>
+            <li><a href="#learning">YouTube</a></li>
+            <li><a href="#questions">Daily Q&A</a></li>
+            <li><a href="#chat">Chat</a></li>
+            <li><a onclick="openLogin()" style="cursor: pointer;">Sign In</a></li>
+        </ul>
+    </nav>
+
+    <!-- HEADER SECTION -->
+    <header class="header" id="home">
+        <h1>Master A/L ICT</h1>
+        <p>Your one-stop platform for Past Papers, Model Papers, and Expert Video Lessons.</p>
+        <a href="#papers" class="cta-button">Start Learning Now</a>
+    </header>
+
+    <!-- PAPERS SECTION -->
+    <section class="papers" id="papers">
+        <h2 class="section-title">📄 ICT Paper Resources</h2>
+        <p class="section-subtitle">Access all your examination materials (2017-2024), neatly categorized for easy downloading.</p>
+
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="filterPapers('al', event)">A/L Past Papers</button>
+            <button class="tab-btn" onclick="filterPapers('model', event)">Model Papers</button>
+            <button class="tab-btn" onclick="filterPapers('term', event)">Term Test Papers</button>
+        </div>
+
+        <div class="papers-grid" id="papersGrid">
+            <!-- ===== A/L PAST PAPERS 2017-2024 ===== -->
+            <div class="paper-item al">
+                <h3>📋 2024 A/L Past Paper</h3>
+                <p>Latest A/L Examination - Theory & Practical</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2024/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2023 A/L Past Paper</h3>
+                <p>Complete Paper with Solutions</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2023/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2022 A/L Past Paper</h3>
+                <p>Full Examination Set</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2022/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2021 A/L Past Paper</h3>
+                <p>Complete Paper</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2021/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2020 A/L Past Paper</h3>
+                <p>Theory & Practical Questions</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2020/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2019 A/L Past Paper</h3>
+                <p>Full Paper with Answers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2019/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2018 A/L Past Paper</h3>
+                <p>Complete Examination</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2018/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item al">
+                <h3>📋 2017 A/L Past Paper</h3>
+                <p>Previous Year Paper</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2017/Past%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <!-- ===== MODEL PAPERS ===== -->
+            <div class="paper-item model" style="display:none;">
+                <h3>⭐ 2024 Model Paper Set</h3>
+                <p>Expert Curated Model Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2024/Model%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item model" style="display:none;">
+                <h3>⭐ 2023 Model Paper Set</h3>
+                <p>Complete Model Examination</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2023/Model%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item model" style="display:none;">
+                <h3>⭐ 2022 Model Paper Set</h3>
+                <p>Practice Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2022/Model%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item model" style="display:none;">
+                <h3>⭐ 2021 Model Paper Set</h3>
+                <p>Exam Practice Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2021/Model%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item model" style="display:none;">
+                <h3>⭐ 2020 Model Paper Set</h3>
+                <p>Sample Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2020/Model%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item model" style="display:none;">
+                <h3>⭐ 2019 Model Paper Set</h3>
+                <p>Practice & Sample</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2019/Model%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <!-- ===== TERM TEST PAPERS ===== -->
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2024 Term Test Papers</h3>
+                <p>Recent School Exams</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2024/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2023 Term Test Papers</h3>
+                <p>School Examination Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2023/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2022 Term Test Papers</h3>
+                <p>School Test Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2022/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2021 Term Test Papers</h3>
+                <p>Grade 13 Tests</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2021/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2020 Term Test Papers</h3>
+                <p>School Test Series</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2020/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2019 Term Test Papers</h3>
+                <p>Term Examination</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2019/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2018 Term Test Papers</h3>
+                <p>School Papers</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2018/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+
+            <div class="paper-item term" style="display:none;">
+                <h3>📝 2017 Term Test Papers</h3>
+                <p>Previous Term Tests</p>
+                <a href="https://pastpapers.wiki/A%20Levels/Information%20%26%20Communication%20Technology/2017/Term%20Papers/" target="_blank" class="download-btn">⬇️ Download</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- YOUTUBE LEARNING SECTION -->
+    <section class="youtube-section" id="learning">
+        <h2 class="section-title">🎥 ICT HUB YouTube Lessons</h2>
+        <p class="section-subtitle">Watch comprehensive video lessons from ICT HUB YouTube Channel</p>
+        
+        <div class="video-grid">
+            <!-- Video 1 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Python Basic">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Python Programming Basics</h4>
+                    <p>Introduction to Python programming for A/L ICT</p>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/jNQXAC9IVRw/maxresdefault.jpg" alt="Data Types">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Python Data Types & Variables</h4>
+                    <p>Understanding data types in Python</p>
+                    <a href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=3K1-Y-N4v4I" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/3K1-Y-N4v4I/maxresdefault.jpg" alt="Database">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Database Management Systems</h4>
+                    <p>Introduction to DBMS and SQL queries</p>
+                    <a href="https://www.youtube.com/watch?v=3K1-Y-N4v4I" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=X_zY_bHnL-s" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/X_zY_bHnL-s/maxresdefault.jpg" alt="Networking">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Networking & Internet Basics</h4>
+                    <p>Network architecture and protocols</p>
+                    <a href="https://www.youtube.com/watch?v=X_zY_bHnL-s" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=8xKqrUNc8Tw" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/8xKqrUNc8Tw/maxresdefault.jpg" alt="Cybersecurity">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Cybersecurity Essentials</h4>
+                    <p>Security threats and protection methods</p>
+                    <a href="https://www.youtube.com/watch?v=8xKqrUNc8Tw" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 6 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=Y7eJJW2kPqo" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/Y7eJJW2kPqo/maxresdefault.jpg" alt="Web Design">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Web Design & HTML/CSS</h4>
+                    <p>Creating web pages with HTML and CSS</p>
+                    <a href="https://www.youtube.com/watch?v=Y7eJJW2kPqo" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 7 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=Sxxw3qtb3_g" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/Sxxw3qtb3_g/maxresdefault.jpg" alt="JavaScript">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>JavaScript Programming</h4>
+                    <p>Client-side scripting and interactivity</p>
+                    <a href="https://www.youtube.com/watch?v=Sxxw3qtb3_g" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 8 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=jfKfPfyJnkE" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/jfKfPfyJnkE/maxresdefault.jpg" alt="Cloud">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Cloud Computing Concepts</h4>
+                    <p>Understanding cloud services and models</p>
+                    <a href="https://www.youtube.com/watch?v=jfKfPfyJnkE" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 9 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=sSrBBH1M2l4" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/sSrBBH1M2l4/maxresdefault.jpg" alt="AI">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Artificial Intelligence & Machine Learning</h4>
+                    <p>Basics of AI and ML for A/L</p>
+                    <a href="https://www.youtube.com/watch?v=sSrBBH1M2l4" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 10 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=videoholder" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/PL-Rcd-7mDc/maxresdefault.jpg" alt="Exam Tips">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>A/L ICT Exam Tips & Strategies</h4>
+                    <p>How to excel in your A/L ICT exam</p>
+                    <a href="https://www.youtube.com/watch?v=videoholder" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 11 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=videolink" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/rL8XBYY-uk0/maxresdefault.jpg" alt="Practice">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>Solving Past Paper Questions</h4>
+                    <p>Step-by-step solutions for past papers</p>
+                    <a href="https://www.youtube.com/watch?v=videolink" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+
+            <!-- Video 12 -->
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=videohere" target="_blank">
+                    <div class="thumbnail-container">
+                        <img src="https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg" alt="System">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </a>
+                <div class="video-info">
+                    <h4>System Analysis & Design</h4>
+                    <p>SDLC and system design fundamentals</p>
+                    <a href="https://www.youtube.com/watch?v=videohere" target="_blank" class="watch-btn">▶ Watch Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY QUESTIONS SECTION -->
+    <section class="daily-questions" id="questions">
+        <h2 class="section-title">❓ Daily Practice Questions</h2>
+        <p class="section-subtitle">Test your knowledge with short daily questions.</p>
+        
+        <div class="question-container">
+            <div class="question-item">
+                <h4>Q1: What is a Database?</h4>
+                <p>Define a database and mention its key characteristics.</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <strong>A:</strong> A database is an organized collection of structured data stored in a computer system. Key characteristics: Data integrity, Security, Efficiency, and Easy retrieval.
+                </div>
+            </div>
+
+            <div class="question-item">
+                <h4>Q2: What is TCP/IP?</h4>
+                <p>Explain the TCP/IP model and its layers.</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <strong>A:</strong> TCP/IP is a protocol suite with 4 layers: Application, Transport, Internet, and Link layers. It's the foundation of modern internet communication.
+                </div>
+            </div>
+
+            <div class="question-item">
+                <h4>Q3: Define Cybersecurity</h4>
+                <p>What are the main components of cybersecurity?</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <strong>A:</strong> Cybersecurity protects computer systems from digital attacks. Main components: Confidentiality, Integrity, and Availability (CIA triad).
+                </div>
+            </div>
+
+            <div class="question-item">
+                <h4>Q4: What is Cloud Computing?</h4>
+                <p>Explain cloud computing and its service models.</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <strong>A:</strong> Cloud computing delivers computing services over the internet. Service models: SaaS, PaaS, and IaaS.
+                </div>
+            </div>
+
+            <div class="question-item">
+                <h4>Q5: What is Network Architecture?</h4>
+                <p>Describe different types of network architectures.</p>
+                <button class="answer-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <strong>A:</strong> Network architectures include: Client-Server (centralized), Peer-to-Peer (decentralized), and Hybrid models.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOX SECTION -->
+    <section class="chatbox-section" id="chat">
+        <h2>💬 Live Chat Support</h2>
+        <div class="chat-window">
+            <div class="chat-header">ICT HUB Support Team 🤖</div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-bubble">👋 Hello! Welcome to ICT HUB. How can we help you today?</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo" style="color: white; margin-bottom: 1rem;">🎓 ICT HUB</div>
+        <p>Your Trusted Platform for A/L ICT Excellence</p>
+        <div class="footer-links">
+            <a onclick="scrollToSection('#home')">Home</a>
+            <a onclick="scrollToSection('#papers')">Resources</a>
+            <a onclick="scrollToSection('#learning')">YouTube</a>
+            <a onclick="scrollToSection('#questions')">Daily Q&A</a>
+            <a onclick="scrollToSection('#chat')">Chat</a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 1rem;">&copy; 2024 ICT HUB. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- MODAL FUNCTIONS ---
+        const modal = document.getElementById('loginModal');
+
+        window.onload = function() {
+            setTimeout(() => {
+                modal.style.display = 'block';
+            }, 1000);
+        }
+
+        function closeLogin() { 
+            modal.style.display = 'none'; 
+        }
+
+        function openLogin() { 
+            modal.style.display = 'block'; 
+        }
+
+        function handleLogin() {
+            const user = document.getElementById('userIdentifier').value;
+            if(user) { 
+                alert('Welcome, ' + user + '! You are now signed in.');
+                closeLogin(); 
+            } 
+            else { 
+                alert('Please enter Email or Phone Number.'); 
+            }
+        }
+
+        function guestMode() { 
+            alert('Welcome! You are now browsing in Guest Mode.');
+            closeLogin();
+        }
+
+        // --- PAPER FILTERING (TABS) ---
+        function filterPapers(category, event) {
+            const items = document.querySelectorAll('.paper-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show/Hide items
+            items.forEach(item => {
+                if (item.classList.contains(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // --- TOGGLE ANSWER ---
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            answer.classList.toggle('show');
+            button.textContent = answer.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+        }
+
+        // --- CHAT FUNCTIONS ---
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                const responses = [
+                    'Thanks for your question! 😊',
+                    'That\'s a great question! Let me help you.',
+                    'I\'m here to help with your ICT doubts.',
+                    'Can you provide more details about your question?',
+                    'Check our daily questions section for more practice.',
+                    'Don\'t forget to download our past papers! 📚',
+                    'Watch our YouTube videos for detailed explanations! 🎥',
+                    'Good luck with your ICT studies! 🎓'
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, 'bot');
+            }, 800);
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const message = document.createElement('div');
+            message.className = 'message ' + sender;
+            message.innerHTML = `<div class="message-bubble">${text}</div>`;
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // --- SCROLL TO SECTION ---
+        function scrollToSection(id) {
+            const element = document.querySelector(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
